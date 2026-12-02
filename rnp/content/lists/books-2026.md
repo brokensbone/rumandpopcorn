@@ -53,4 +53,4 @@ date: 2026-01-01
 1. **John Tarrant - Bring Me the Rhinoceros**
    Thought provoking and pleasantly secular tour through Koans
 1. **Lissa Evans - Small Bomb at Dimperley**
-   Amiable post-war drama about down-at-heel gentry.
+   Pleasant story of class and gender in post-war Britain. A little too pleasant.
