@@ -9,18 +9,8 @@
 
 {{ define "main" }}
   <h1 data-pagefind-meta="title">{{ .Title }}</h1>
-  <div class="container">
-    <div class="content">
-      {{ with .Params.subtitle }}
-        <p>{{ . }}</p>
-      {{ end }}
-    </div>
-    {{ if not .Date.IsZero }}
-      {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-      {{ $dateHuman := .Date | time.Format ":date_long" }}
-      <time class="content right" datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
-    {{ end }}
-  </div>
+  {{ partial "post-date.html" . }}
+  {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
   {{ with .Params.image }}
     {{ $imageName := . }}
     {{ $image := resources.Get $imageName }}

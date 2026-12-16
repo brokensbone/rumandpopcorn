@@ -12,7 +12,20 @@
     {{- with $url.Fragment -}}{{- $src = printf "%s#%s" $src . -}}{{- end -}}
   {{- end -}}
 {{- end -}}
+{{- $sources := slice -}}
+{{- with $image -}}
+  {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 400) -}}
+    {{- range $width := slice 400 600 900 1200 -}}
+      {{- if lt $width $image.Width -}}
+        {{- $variant := $image.Resize (printf "%dx" $width) -}}
+        {{- $sources = $sources | append (printf "%s %dw" $variant.RelPermalink $width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $sources = $sources | append (printf "%s %dw" $src .Width) -}}
+  {{- end -}}
+{{- end -}}
 <img loading="lazy" fetchpriority="low" decoding="async" src="{{ $src }}" alt="{{ .PlainText }}"
+  {{- with $sources }} srcset="{{ delimit . ", " | safeHTMLAttr }}" sizes="(max-width: {{ add (math.Min 600 $image.Width) 32 }}px) calc(100vw - 32px), {{ math.Min 600 $image.Width }}px"{{ end -}}
   {{- with $image }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
   {{- with .Title }} title="{{ . }}"{{ end -}}
   {{- range $key, $value := .Attributes -}}

@@ -17,9 +17,16 @@
       <li>
         <a href="{{ $term.RelPermalink }}"{{ if $current }} aria-current="page"{{ else if $related }} class="related-category"{{ end }}>
           <span>{{ $term.LinkTitle }}</span>
-          <span class="category-count"><span class="visually-hidden"> — </span>{{ .Count }}<span class="visually-hidden"> posts</span></span>
+          <span class="category-count"><span class="visually-hidden"> — </span>{{ .Count }}<span class="visually-hidden"> {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span></span>
         </a>
       </li>
     {{- end -}}
   </ul>
 </nav>
+<label class="theme-picker" hidden>Theme
+  <select>
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
