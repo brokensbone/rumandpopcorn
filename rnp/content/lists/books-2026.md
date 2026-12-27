@@ -57,4 +57,4 @@ date: 2026-01-01
 1. **A. L. Kennedy - The Little Snake**
    An interesting fable, only spoilt by the whimsical narration.
 1. **Haruki Murakami - After Dark**
-   An almost perfect slice of nighttime weirdness, missing Tokyo all night diners and sort of magical realism.
+   An almost perfect slice of nighttime weirdness, mixing Tokyo all night diners and sort of magical realism.
