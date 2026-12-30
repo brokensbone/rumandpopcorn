@@ -13,7 +13,7 @@ Find me on [Instagram](https://instagram.com/edsalkeld).
 
 This is a static site built using [Hugo](https://gohugo.io/).
 The source is all on [GitHub](https://github.com/brokensbone/rumandpopcorn/) and the site is hosted on my domain.
-It's hosted in Cloudflare Pages. There's an [overview of the current stack here](LINK TO NEW POST).
+It's hosted in Cloudflare Pages. There's an [overview of the current stack here](/2026/12/updated-tech-stack/).
 
 ### Why?
 
